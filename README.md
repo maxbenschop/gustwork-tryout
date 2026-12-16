@@ -22,3 +22,10 @@ here; it will be deleted afterwards.
 | `src/text.ts` | Small string helpers |
 | `py/tally/report.py` | Totals for a list of line items |
 | `py/CHANGELOG.md` | One line per change to `py/tally` |
+
+## Functions
+
+- `formatCents`: formats an amount in cents as `12.34`.
+- `parseAmount`: parses `12.34` into cents.
+- `titleCase`: capitalises each word.
+- `slugify`: turns text into a URL slug.

@@ -30,3 +30,10 @@ jobs:
           fetch-depth: 0
           ref: ${{ github.event.pull_request.head.sha }}
       - run: ./scripts/check-changelog.sh "origin/${{ github.base_ref }}"
+
+  readme:
+    name: readme (./scripts/check-readme.sh)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./scripts/check-readme.sh
