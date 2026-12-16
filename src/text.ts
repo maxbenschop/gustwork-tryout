@@ -10,3 +10,8 @@ export function slugify(text: string): string {
     .replace(/[^\p{L}\p{Nd}]+/gu, "-")
     .replace(/^-|-$/g, "");
 }
+
+/** Reverses the text by code point: "a😀b" -> "b😀a". */
+export function reverse(text: string): string {
+  return [...text].reverse().join("");
+}
