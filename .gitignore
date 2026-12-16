@@ -1,0 +1,5 @@
+# Gustwork commits everything in the working tree (git add -A), so whatever the checks and tests
+# leave behind must be ignored here, or it ends up in every agent's pull request.
+__pycache__/
+*.pyc
+node_modules/

@@ -1,0 +1,23 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { formatCents, parseAmount } from "./money.ts";
+
+test("formatCents groups thousands and pads cents", () => {
+  assert.equal(formatCents(123456), "1,234.56 USD");
+  assert.equal(formatCents(5), "0.05 USD");
+  assert.equal(formatCents(-1250, "EUR"), "-12.50 EUR");
+});
+
+test("formatCents rejects fractions of a cent", () => {
+  assert.throws(() => formatCents(1.5), RangeError);
+});
+
+test("parseAmount reads what formatCents writes", () => {
+  assert.equal(parseAmount("1,234.56"), 123456);
+  assert.equal(parseAmount("12"), 1200);
+  assert.equal(parseAmount("-0.5"), -50);
+});
+
+test("parseAmount rejects other text", () => {
+  assert.throws(() => parseAmount("twelve"), SyntaxError);
+});

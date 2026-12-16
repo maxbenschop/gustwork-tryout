@@ -1,0 +1,9 @@
+# What Gustwork runs in the sandbox before every push (docs/blueprints.md, docs/test-selection.md).
+checks:
+  # Compiles in memory: a check must not leave files behind, Gustwork commits the whole working tree.
+  - { name: python compiles, run: ./scripts/check-python.sh, timeoutSeconds: 60 }
+tests:
+  select: auto
+  run: "./scripts/test.sh {files}"
+  full: "./scripts/test.sh"
+  timeoutSeconds: 300
