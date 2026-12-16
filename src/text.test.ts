@@ -1,11 +1,18 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { slugify, titleCase } from "./text.ts";
+import { capitalize, slugify, titleCase } from "./text.ts";
 
 test("titleCase capitalises each word", () => {
   assert.equal(titleCase("line items"), "Line Items");
   assert.equal(titleCase("already Done"), "Already Done");
   assert.equal(titleCase(""), "");
+});
+
+test("capitalize upper-cases only the first character", () => {
+  assert.equal(capitalize("line items"), "Line items");
+  assert.equal(capitalize("already Done"), "Already Done");
+  assert.equal(capitalize("x"), "X");
+  assert.equal(capitalize(""), "");
 });
 
 test("slugify makes a lower-case dash-separated slug", () => {
