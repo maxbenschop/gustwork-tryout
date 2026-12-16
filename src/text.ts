@@ -10,6 +10,15 @@ export function padEnd(text: string, width: number): string {
   return length >= width ? text : text + " ".repeat(width - length);
 }
 
+/** Cuts text to at most max characters, ending with "…" when it cut: truncate("Hello, World", 8) -> "Hello, …". */
+export function truncate(text: string, max: number): string {
+  if (!Number.isInteger(max) || max < 0) throw new RangeError("max must be a whole number, zero or more");
+  const chars = [...text];
+  if (chars.length <= max) return text;
+  if (max === 0) return "";
+  return chars.slice(0, max - 1).join("") + "…";
+}
+
 /** Makes a URL slug: "Hello, World!" -> "hello-world". */
 export function slugify(text: string): string {
   return text
