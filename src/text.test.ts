@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { slugify, titleCase } from "./text.ts";
+import { reverse, slugify, titleCase } from "./text.ts";
 
 test("titleCase capitalises each word", () => {
   assert.equal(titleCase("line items"), "Line Items");
@@ -17,4 +17,10 @@ test("slugify makes a lower-case dash-separated slug", () => {
   assert.equal(slugify("Café 2024"), "café-2024");
   assert.equal(slugify(""), "");
   assert.equal(slugify("!!!"), "");
+});
+
+test("reverse reverses by code point", () => {
+  assert.equal(reverse("abc"), "cba");
+  assert.equal(reverse("a😀b"), "b😀a");
+  assert.equal(reverse(""), "");
 });

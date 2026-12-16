@@ -29,3 +29,4 @@ here; it will be deleted afterwards.
 - `parseAmount`: parses `12.34` into cents.
 - `titleCase`: capitalises each word.
 - `slugify`: turns text into a URL slug.
+- `reverse`: reverses text by code point.
