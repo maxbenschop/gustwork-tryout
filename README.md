@@ -28,4 +28,5 @@ here; it will be deleted afterwards.
 - `formatCents`: formats an amount in cents as `12.34`.
 - `parseAmount`: parses `12.34` into cents.
 - `titleCase`: capitalises each word.
+- `capitalize`: uppercases the first character only.
 - `slugify`: turns text into a URL slug.
