@@ -9,3 +9,8 @@ def total(items):
 def largest(items):
     """The item with the highest amount, or None for an empty list."""
     return max(items, key=lambda item: item["cents"], default=None)
+
+
+def count(items):
+    """The number of items in the list."""
+    return len(items)
