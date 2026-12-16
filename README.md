@@ -27,6 +27,7 @@ here; it will be deleted afterwards.
 
 - `formatCents`: formats an amount in cents as `12.34`.
 - `parseAmount`: parses `12.34` into cents.
+- `pad`: left-pads with spaces to a given length.
 - `titleCase`: capitalises each word.
 - `slugify`: turns text into a URL slug.
 - `reverse`: reverses text by code point.
