@@ -32,3 +32,4 @@ here; it will be deleted afterwards.
 - `slugify`: turns text into a URL slug.
 - `titleCase`: capitalises each word.
 - `formatPercent`: formats a ratio as a percentage, `0.125` as `12.5%`.
+- `parsePercent`: parses `12.5%` into a ratio, `0.125`.
