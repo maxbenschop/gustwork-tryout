@@ -1,5 +1,8 @@
-/** Formats an amount in cents, e.g. 123456 -> "1,234.56 USD". */
-export function formatCents(cents: number, currency = "USD"): string {
+/** The currency code used when a caller does not give one. */
+export const DEFAULT_CURRENCY = "EUR";
+
+/** Formats an amount in cents, e.g. 123456 -> "1,234.56 EUR". */
+export function formatCents(cents: number, currency = DEFAULT_CURRENCY): string {
   if (!Number.isInteger(cents)) throw new RangeError("cents must be a whole number");
   const sign = cents < 0 ? "-" : "";
   const abs = Math.abs(cents);
