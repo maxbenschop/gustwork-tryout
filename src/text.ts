@@ -24,3 +24,11 @@ export function initials(text: string): string {
     .map((word) => [...word][0].toUpperCase())
     .join("");
 }
+
+/** Length of every word, in characters: "ada lovelace" -> [3, 8], "" -> []. */
+export function wordLengthsC(text: string): number[] {
+  return text
+    .split(/\s+/)
+    .filter((word) => word !== "")
+    .map((word) => [...word].length);
+}
