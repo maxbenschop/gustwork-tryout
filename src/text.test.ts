@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { capitalize, initials, slugify, titleCase } from "./text.ts";
+import { capitalize, initials, slugify, titleCase, wordLengthsB } from "./text.ts";
 
 test("titleCase capitalises each word", () => {
   assert.equal(titleCase("line items"), "Line Items");
@@ -35,4 +35,17 @@ test("initials takes the first letter of each word", () => {
   assert.equal(initials("émile zola"), "ÉZ"); // type é precomposed (U+00E9)
   assert.equal(initials("😀 smile"), "😀S");
   assert.equal(initials("mary-jane"), "M");
+});
+
+test("wordLengthsB gives the length of each word", () => {
+  assert.deepEqual(wordLengthsB("ada lovelace"), [3, 8]);
+  assert.deepEqual(wordLengthsB("  a   bb  "), [1, 2]); // extra whitespace
+  assert.deepEqual(wordLengthsB("mary-jane"), [9]); // dashes stay in the word
+  assert.deepEqual(wordLengthsB("émile zola"), [5, 4]); // type é precomposed (U+00E9)
+  assert.deepEqual(wordLengthsB("😀 smile"), [1, 5]); // counts code points, not UTF-16 units
+});
+
+test("wordLengthsB is empty for blank text", () => {
+  assert.deepEqual(wordLengthsB(""), []);
+  assert.deepEqual(wordLengthsB("   "), []);
 });
