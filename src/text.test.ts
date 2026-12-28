@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { capitalize, slugify, titleCase } from "./text.ts";
+import { capitalize, initials, slugify, titleCase } from "./text.ts";
 
 test("titleCase capitalises each word", () => {
   assert.equal(titleCase("line items"), "Line Items");
@@ -24,4 +24,15 @@ test("slugify makes a lower-case dash-separated slug", () => {
   assert.equal(slugify("Café 2024"), "café-2024");
   assert.equal(slugify(""), "");
   assert.equal(slugify("!!!"), "");
+});
+
+test("initials takes the first letter of each word", () => {
+  assert.equal(initials(""), ""); // empty string
+  assert.equal(initials("   "), ""); // only whitespace
+  assert.equal(initials("ada lovelace"), "AL");
+  assert.equal(initials("grace"), "G");
+  assert.equal(initials("  ada   lovelace  "), "AL");
+  assert.equal(initials("émile zola"), "ÉZ"); // type é precomposed (U+00E9)
+  assert.equal(initials("😀 smile"), "😀S");
+  assert.equal(initials("mary-jane"), "M");
 });
