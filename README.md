@@ -19,6 +19,7 @@ here; it will be deleted afterwards.
 | Path | What |
 | --- | --- |
 | `src/money.ts` | Formatting and parsing amounts in cents |
+| `src/percent.ts` | Converting between ratios and percentages |
 | `src/text.ts` | Small string helpers |
 | `py/tally/report.py` | Totals for a list of line items |
 | `py/CHANGELOG.md` | One line per change to `py/tally` |
@@ -26,6 +27,7 @@ here; it will be deleted afterwards.
 ## Functions
 
 - `formatCents`: formats an amount in cents as `12.34`.
+- `formatPercent`: formats a ratio as a percentage, `0.125` as `12.5%`.
 - `parseAmount`: parses `12.34` into cents.
 - `capitalize`: uppercases the first character only.
 - `initials`: takes the first letter of each word, upper-cased.
