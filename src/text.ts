@@ -15,3 +15,12 @@ export function slugify(text: string): string {
     .replace(/[^\p{L}\p{Nd}]+/gu, "-")
     .replace(/^-|-$/g, "");
 }
+
+/** First letter of each word, upper-cased: "ada lovelace" -> "AL", "" -> "". */
+export function initials(text: string): string {
+  return text
+    .split(/\s+/)
+    .filter((word) => word !== "")
+    .map((word) => [...word][0].toUpperCase())
+    .join("");
+}
