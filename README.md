@@ -20,6 +20,7 @@ here; it will be deleted afterwards.
 | --- | --- |
 | `src/money.ts` | Formatting and parsing amounts in cents |
 | `src/text.ts` | Small string helpers |
+| `src/math.ts` | Small number helpers |
 | `py/tally/report.py` | Totals for a list of line items |
 | `py/CHANGELOG.md` | One line per change to `py/tally` |
 
@@ -31,3 +32,4 @@ here; it will be deleted afterwards.
 - `initials`: takes the first letter of each word, upper-cased.
 - `slugify`: turns text into a URL slug.
 - `titleCase`: capitalises each word.
+- `clamp`: limits a number to a range; throws a `RangeError` if `min > max`.
