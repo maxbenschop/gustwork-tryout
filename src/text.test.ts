@@ -12,6 +12,7 @@ test("capitalize upper-cases only the first character", () => {
   assert.equal(capitalize("line items"), "Line items");
   assert.equal(capitalize("already Done"), "Already Done");
   assert.equal(capitalize("x"), "X");
+  assert.equal(capitalize("élan"), "Élan");
   assert.equal(capitalize(""), "");
 });
 
