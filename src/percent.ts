@@ -7,3 +7,14 @@ export function formatPercent(ratio: number): string {
   const fraction = tenths % 10;
   return fraction === 0 ? `${sign}${whole}%` : `${sign}${whole}.${fraction}%`;
 }
+
+/** Parses "12.5%" into a ratio, 0.125. Reads what formatPercent writes. Throws on anything else. */
+export function parsePercent(text: string): number {
+  const cleaned = text.trim();
+  const match = /^(-?)(\d+)(?:\.(\d))?%$/.exec(cleaned);
+  if (!match) throw new SyntaxError(`not a percent: "${text}"`);
+  const [, sign = "", whole = "0", decimal = "0"] = match;
+  const tenths = Number(whole + decimal);
+  if (tenths === 0) return 0;
+  return (sign === "-" ? -tenths : tenths) / 1000;
+}
