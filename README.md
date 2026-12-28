@@ -29,5 +29,7 @@ here; it will be deleted afterwards.
 - `parseAmount`: parses `12.34` into cents.
 - `capitalize`: uppercases the first character only.
 - `initials`: takes the first letter of each word, upper-cased.
+- `mean`: the average of a list of numbers.
+- `largest`: the largest number in a list.
 - `slugify`: turns text into a URL slug.
 - `titleCase`: capitalises each word.
