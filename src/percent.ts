@@ -5,3 +5,10 @@ export function formatPercent(ratio: number): string {
   const tenths = Math.round(ratio * 1000) || 0;
   return `${tenths / 10}%`;
 }
+
+/** Parses "12.5%" into a ratio, 0.125. Reads what formatPercent writes; throws on anything else. */
+export function parsePercent(text: string): number {
+  const trimmed = text.trim();
+  if (!/^-?\d+(\.\d)?%$/.test(trimmed)) throw new SyntaxError(`not a percentage: "${text}"`);
+  return Number(trimmed.slice(0, -1)) / 100;
+}
