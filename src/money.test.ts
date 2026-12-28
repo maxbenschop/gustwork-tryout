@@ -1,11 +1,16 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { formatCents, parseAmount } from "./money.ts";
+import { DEFAULT_CURRENCY, formatCents, parseAmount } from "./money.ts";
 
 test("formatCents groups thousands and pads cents", () => {
-  assert.equal(formatCents(123456), "1,234.56 USD");
-  assert.equal(formatCents(5), "0.05 USD");
-  assert.equal(formatCents(-1250, "EUR"), "-12.50 EUR");
+  assert.equal(formatCents(123456), "1,234.56 EUR");
+  assert.equal(formatCents(5), "0.05 EUR");
+  assert.equal(formatCents(-1250, "USD"), "-12.50 USD");
+});
+
+test("formatCents defaults to DEFAULT_CURRENCY", () => {
+  assert.equal(DEFAULT_CURRENCY, "EUR");
+  assert.equal(formatCents(123456), `1,234.56 ${DEFAULT_CURRENCY}`);
 });
 
 test("formatCents rejects fractions of a cent", () => {
