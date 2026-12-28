@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { capitalize, initials, slugify, titleCase } from "./text.ts";
+import { capitalize, initials, kebabCase, slugify, titleCase } from "./text.ts";
 
 test("titleCase capitalises each word", () => {
   assert.equal(titleCase("line items"), "Line Items");
@@ -35,4 +35,20 @@ test("initials takes the first letter of each word", () => {
   assert.equal(initials("émile zola"), "ÉZ"); // type é precomposed (U+00E9)
   assert.equal(initials("😀 smile"), "😀S");
   assert.equal(initials("mary-jane"), "M");
+});
+
+test("kebabCase returns an empty string for an empty string", () => {
+  assert.equal(kebabCase(""), "");
+});
+
+test("kebabCase lower-cases words and joins them with hyphens", () => {
+  assert.equal(kebabCase("   "), "");
+  assert.equal(kebabCase("!!!"), "");
+  assert.equal(kebabCase("Ada Lovelace"), "ada-lovelace");
+  assert.equal(kebabCase("grace"), "grace");
+  assert.equal(kebabCase("  Ada   Lovelace  "), "ada-lovelace");
+  assert.equal(kebabCase("already-kebab"), "already-kebab");
+  assert.equal(kebabCase("hello_world"), "hello-world");
+  assert.equal(kebabCase("Hello, World!"), "hello-world");
+  assert.equal(kebabCase("Café 2024"), "café-2024"); // precomposed é (U+00E9)
 });

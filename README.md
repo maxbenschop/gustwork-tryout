@@ -29,5 +29,6 @@ here; it will be deleted afterwards.
 - `parseAmount`: parses `12.34` into cents.
 - `capitalize`: uppercases the first character only.
 - `initials`: takes the first letter of each word, upper-cased.
+- `kebabCase`: lower-cases the words and joins them with hyphens.
 - `slugify`: turns text into a URL slug.
 - `titleCase`: capitalises each word.
