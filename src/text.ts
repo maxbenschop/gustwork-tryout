@@ -24,3 +24,8 @@ export function initials(text: string): string {
     .map((word) => [...word][0].toUpperCase())
     .join("");
 }
+
+/** Lower-cases the words and joins them with hyphens: "Ada Lovelace" -> "ada-lovelace". */
+export function kebabCase(text: string): string {
+  return slugify(text);
+}
