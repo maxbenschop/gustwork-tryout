@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { capitalize, initials, slugify, titleCase } from "./text.ts";
+import { capitalize, initials, slugify, titleCase, wordLengthsA } from "./text.ts";
 
 test("titleCase capitalises each word", () => {
   assert.equal(titleCase("line items"), "Line Items");
@@ -35,4 +35,14 @@ test("initials takes the first letter of each word", () => {
   assert.equal(initials("émile zola"), "ÉZ"); // type é precomposed (U+00E9)
   assert.equal(initials("😀 smile"), "😀S");
   assert.equal(initials("mary-jane"), "M");
+});
+
+test("wordLengthsA gives the length of each word", () => {
+  assert.deepEqual(wordLengthsA(""), []); // empty string
+  assert.deepEqual(wordLengthsA("   "), []); // only whitespace
+  assert.deepEqual(wordLengthsA("ada lovelace"), [3, 8]);
+  assert.deepEqual(wordLengthsA("  ada \t lovelace\n"), [3, 8]);
+  assert.deepEqual(wordLengthsA("mary-jane"), [9]);
+  assert.deepEqual(wordLengthsA("émile zola"), [5, 4]); // type é precomposed (U+00E9)
+  assert.deepEqual(wordLengthsA("😀 smile"), [1, 5]); // an emoji counts as one character
 });

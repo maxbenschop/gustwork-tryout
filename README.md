@@ -31,3 +31,4 @@ here; it will be deleted afterwards.
 - `initials`: takes the first letter of each word, upper-cased.
 - `slugify`: turns text into a URL slug.
 - `titleCase`: capitalises each word.
+- `wordLengthsA`: the length of each whitespace-separated word, as numbers.
