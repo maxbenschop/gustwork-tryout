@@ -28,6 +28,7 @@ here; it will be deleted afterwards.
 - `formatCents`: formats an amount in cents as `12.34`.
 - `parseAmount`: parses `12.34` into cents.
 - `formatPercent`: formats a ratio as a percentage, `0.125` as `12.5%`.
+- `parsePercent`: parses `12.5%` into a ratio, `0.125`.
 - `capitalize`: uppercases the first character only.
 - `initials`: takes the first letter of each word, upper-cased.
 - `slugify`: turns text into a URL slug.
