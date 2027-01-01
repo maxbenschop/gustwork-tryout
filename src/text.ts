@@ -30,3 +30,8 @@ export function initials(text: string): string {
 export function kebabCase(text: string): string {
   return slugify(text);
 }
+
+/** Counts a word, using plural (default: word + "s") unless the count is 1: ("item", 3) -> "3 items". */
+export function pluralize(word: string, count: number, plural: string = `${word}s`): string {
+  return `${count} ${count === 1 ? word : plural}`;
+}

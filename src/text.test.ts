@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { capitalize, initials, kebabCase, slugify, titleCase } from "./text.ts";
+import { capitalize, initials, kebabCase, pluralize, slugify, titleCase } from "./text.ts";
 
 test("titleCase capitalises each word", () => {
   assert.equal(titleCase("line items"), "Line Items");
@@ -61,4 +61,18 @@ test("kebabCase lower-cases words and joins them with hyphens", () => {
   assert.equal(kebabCase("hello_world"), "hello-world");
   assert.equal(kebabCase("Hello, World!"), "hello-world");
   assert.equal(kebabCase("Café 2024"), "café-2024"); // precomposed é (U+00E9)
+});
+
+test("pluralize adds \"s\" unless the count is 1", () => {
+  assert.equal(pluralize("item", 1), "1 item");
+  assert.equal(pluralize("item", 3), "3 items");
+  assert.equal(pluralize("item", 0), "0 items");
+  assert.equal(pluralize("line item", 2), "2 line items");
+  assert.equal(pluralize("item", 1.5), "1.5 items");
+});
+
+test("pluralize uses the given plural unless the count is 1", () => {
+  assert.equal(pluralize("person", 2, "people"), "2 people");
+  assert.equal(pluralize("person", 0, "people"), "0 people");
+  assert.equal(pluralize("person", 1, "people"), "1 person");
 });

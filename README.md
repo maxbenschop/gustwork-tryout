@@ -31,5 +31,6 @@ here; it will be deleted afterwards.
 - `capitalize`: uppercases the first character only.
 - `initials`: takes the first letter of each word, upper-cased.
 - `kebabCase`: lower-cases the words and joins them with hyphens.
+- `pluralize`: counts a word, as in `1 item` or `3 items`; takes an optional plural such as `people`.
 - `slugify`: turns text into a URL slug.
 - `titleCase`: capitalises each word.
