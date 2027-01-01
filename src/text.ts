@@ -1,6 +1,6 @@
 /** Upper-cases the first letter of every word: "line items" -> "Line Items". */
 export function titleCase(text: string): string {
-  return text.replace(/\b[a-z]/g, (letter) => letter.toUpperCase());
+  return text.replace(/(?<![\p{L}\p{M}\p{Nd}_])(?!µ)\p{Ll}/gu, (letter) => letter.toUpperCase());
 }
 
 /** Upper-cases only the first character: "line items" -> "Line items". */
