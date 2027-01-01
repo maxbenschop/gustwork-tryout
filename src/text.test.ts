@@ -43,6 +43,10 @@ test("slugify keeps combining marks inside words", () => {
   assert.equal(slugify("I \u2764\uFE0F cake"), "i-cake"); // emoji with a variation selector
 });
 
+test("slugify drops apostrophes and keeps combining marks inside words", () => {
+  assert.equal(slugify("Ada's L’été".normalize("NFD")), "adas-lété".normalize("NFC"));
+});
+
 test("initials takes the first letter of each word", () => {
   assert.equal(initials(""), ""); // empty string
   assert.equal(initials("   "), ""); // only whitespace
