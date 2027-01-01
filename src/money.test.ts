@@ -46,3 +46,7 @@ test("applyDiscount rejects a bad percent or cents", () => {
     assert.throws(() => applyDiscount(cents, 10), RangeError);
   }
 });
+
+test("applyDiscount keeps the largest safe integer exact at 0 percent", () => {
+  assert.equal(applyDiscount(Number.MAX_SAFE_INTEGER, 0), Number.MAX_SAFE_INTEGER);
+});
