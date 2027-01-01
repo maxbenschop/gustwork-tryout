@@ -12,6 +12,7 @@ export function capitalize(text: string): string {
 export function slugify(text: string): string {
   return text
     .toLowerCase()
+    .replace(/['’]/gu, "")
     .replace(/[^\p{L}\p{Nd}]+/gu, "-")
     .replace(/^-|-$/g, "");
 }
