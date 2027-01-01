@@ -8,6 +8,16 @@ test("titleCase capitalises each word", () => {
   assert.equal(titleCase(""), "");
 });
 
+test("titleCase handles accented letters", () => {
+  assert.equal(titleCase("crème brûlée"), "Crème Brûlée"); // precomposed accents
+  assert.equal(titleCase("crème brûlée".normalize("NFD")), "Crème Brûlée".normalize("NFD"));
+  assert.equal(titleCase("café au lait"), "Café Au Lait");
+  assert.equal(titleCase("émile zola"), "Émile Zola");
+  assert.equal(titleCase("CRÈME"), "CRÈME");
+  assert.equal(titleCase("mary-jane"), "Mary-Jane");
+  assert.equal(titleCase("500 µg"), "500 µg"); // micro sign (U+00B5)
+});
+
 test("capitalize upper-cases only the first character", () => {
   assert.equal(capitalize("line items"), "Line items");
   assert.equal(capitalize("already Done"), "Already Done");
