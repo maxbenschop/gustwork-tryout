@@ -1,0 +1,18 @@
+[
+  { "items": [1000], "percent": 12.5, "expected": 875 },
+  { "items": [5], "percent": 10, "expected": 5 },
+  { "items": [15], "percent": 10, "expected": 14 },
+  { "items": [5], "percent": 90, "expected": 1 },
+  { "items": [25], "percent": 34, "expected": 17 },
+  { "items": [999], "percent": 33.33, "expected": 666 },
+  { "items": [100], "percent": 0.5, "expected": 100 },
+  { "items": [5, 5, 5], "percent": 10, "expected": 15 },
+  { "items": [1, 1, 1], "percent": 50, "expected": 3 },
+  { "items": [-5, -5, -5], "percent": 10, "expected": -15 },
+  { "items": [15, -15], "percent": 10, "expected": 0 },
+  { "items": [-5], "percent": 10, "expected": -5 },
+  { "items": [-1], "percent": 100, "expected": 0 },
+  { "items": [10000], "percent": 0, "expected": 10000 },
+  { "items": [3], "percent": 100, "expected": 0 },
+  { "items": [], "percent": 10, "expected": 0 }
+]
