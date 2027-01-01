@@ -8,12 +8,10 @@ export function capitalize(text: string): string {
   return text.replace(/^./su, (first) => first.toUpperCase());
 }
 
+// slugs are for product pages
 /** Makes a URL slug: "Hello, World!" -> "hello-world". */
 export function slugify(text: string): string {
-  return text
-    .toLowerCase()
-    .replace(/[^\p{L}\p{Nd}]+/gu, "-")
-    .replace(/^-|-$/g, "");
+  return text.toLowerCase().normalize("NFC").match(/(?:\p{L}\p{M}*|\p{Nd})+/gu)?.join("-") ?? "";
 }
 
 /** First letter of each word, upper-cased: "ada lovelace" -> "AL", "" -> "". */

@@ -36,6 +36,13 @@ test("slugify makes a lower-case dash-separated slug", () => {
   assert.equal(slugify("!!!"), "");
 });
 
+test("slugify keeps combining marks inside words", () => {
+  assert.equal(slugify("crème brûlée".normalize("NFD")), "crème-brûlée".normalize("NFC"));
+  assert.equal(slugify("हिन्दी"), "हिन्दी");
+  assert.equal(slugify("\u0130stanbul"), "i\u0307stanbul"); // capital I with dot above
+  assert.equal(slugify("I \u2764\uFE0F cake"), "i-cake"); // emoji with a variation selector
+});
+
 test("initials takes the first letter of each word", () => {
   assert.equal(initials(""), ""); // empty string
   assert.equal(initials("   "), ""); // only whitespace
@@ -61,4 +68,5 @@ test("kebabCase lower-cases words and joins them with hyphens", () => {
   assert.equal(kebabCase("hello_world"), "hello-world");
   assert.equal(kebabCase("Hello, World!"), "hello-world");
   assert.equal(kebabCase("Café 2024"), "café-2024"); // precomposed é (U+00E9)
+  assert.equal(kebabCase("crème".normalize("NFD")), "crème".normalize("NFC"));
 });
